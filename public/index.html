@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal — Feature Flags</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span aria-hidden="true">◈</span> Signal</div>
+      <p>Feature flags &amp; experiments</p>
+    </header>
+    <main>
+      <form id="auth" class="card">
+        <h1>Admin access</h1>
+        <label
+          >Admin token<input
+            type="password"
+            name="token"
+            required
+            autocomplete="off"
+        /></label>
+        <button>Connect</button>
+      </form>
+      <div id="app" hidden>
+        <nav aria-label="Dashboard">
+          <button data-tab="flags" aria-pressed="true">Feature flags</button>
+          <button data-tab="experiments" aria-pressed="false">
+            Experiments
+          </button>
+          <button id="logout">Disconnect</button>
+        </nav>
+        <section id="flags">
+          <div class="heading">
+            <h1>Feature flags</h1>
+            <button class="primary" id="new-flag">+ New flag</button>
+          </div>
+          <div id="flag-list"></div>
+        </section>
+        <section id="experiments" hidden>
+          <div class="heading">
+            <h1>Experiments</h1>
+            <div>
+              <button id="refresh">Refresh</button>
+              <button class="primary" id="new-experiment">
+                + New experiment
+              </button>
+            </div>
+          </div>
+          <div id="results"></div>
+        </section>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+    <dialog id="flag-dialog">
+      <form id="flag-form">
+        <h2>Flag configuration</h2>
+        <label
+          >Key<input
+            required
+            name="key"
+            pattern="[a-z][a-z0-9\-]{0,63}"
+            placeholder="checkout-banner"
+        /></label>
+        <label class="inline"
+          ><input name="enabled" type="checkbox" checked /> Enabled</label
+        >
+        <label
+          >Default rollout (%)<input
+            name="rollout"
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            required
+        /></label>
+        <h3>Segment rules</h3>
+        <p>
+          First matching rule wins. Every condition in that rule must match.
+        </p>
+        <div id="rules"></div>
+        <button type="button" id="add-rule">+ Add rule</button>
+        <p role="alert"></p>
+        <footer>
+          <button type="button" data-cancel>Cancel</button
+          ><button class="primary">Save flag</button>
+        </footer>
+      </form>
+    </dialog>
+    <template id="rule-template">
+      <fieldset>
+        <legend>Segment rule</legend>
+        <label
+          >Rollout (%)<input
+            class="rollout"
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            value="100"
+            required
+        /></label>
+        <div class="conditions"></div>
+        <button type="button" class="add-condition">+ Condition</button>
+        <button type="button" class="remove-rule">Remove rule</button>
+      </fieldset>
+    </template>
+    <template id="condition-template">
+      <div class="condition">
+        <label
+          >Attribute<input
+            class="attribute"
+            required
+            maxlength="64"
+            placeholder="plan"
+        /></label>
+        <label
+          >Allowed values<input
+            class="values"
+            required
+            placeholder="pro, business"
+        /></label>
+        <button type="button" aria-label="Remove condition">×</button>
+      </div>
+    </template>
+    <dialog id="experiment-dialog">
+      <form id="experiment-form">
+        <h2>New experiment</h2>
+        <label
+          >Key<input
+            required
+            name="key"
+            pattern="[a-z][a-z0-9\-]{0,63}"
+            placeholder="checkout-layout"
+        /></label>
+        <label
+          >Treatment allocation (%)<input
+            name="allocation"
+            type="number"
+            min="0.01"
+            max="99.99"
+            step="any"
+            value="50"
+            required
+        /></label>
+        <p>
+          Remaining users receive control. Allocation is fixed after creation.
+        </p>
+        <p role="alert"></p>
+        <footer>
+          <button type="button" data-cancel>Cancel</button
+          ><button class="primary">Create experiment</button>
+        </footer>
+      </form>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
